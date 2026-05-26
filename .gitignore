@@ -1,0 +1,9 @@
+.reference/
+.tools/
+build/
+.superpowers/
+__pycache__/
+.pytest_cache/
+*.pdf
+!docs/**/*.pdf
+!graphics/**/*.pdf
