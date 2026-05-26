@@ -1,6 +1,7 @@
 #import "src/lib.typ": technion-thesis
 #import "front/abstract.typ": abstract-english, abstract-hebrew
 #import "front/abbreviations.typ": abbreviation-entries
+#import "back/references.typ": thesis-bibliography-entries
 
 #let input-bool(name, default) = {
   let fallback = if default { "true" } else { "false" }
@@ -23,7 +24,9 @@
   ),
   supervision: (
     english: [This research was carried out under the supervision of Prof. Big Shot, in the Faculty of Computer Science.],
-    hebrew: [המחקר בוצע בהנחייתו של פרופסור אישחשוב עצמוני, בפקולטה למדעי המחשב.],
+    hebrew: [#text(lang: "he")[
+      המחקר בוצע בהנחייתו של פרופסור אישחשוב עצמוני, בפקולטה למדעי המחשב.
+    ]],
   ),
   publication-info: (
     english: [
@@ -49,7 +52,7 @@
       - Jane Smith and Mish Talem. "Dynamic lettuce programming." In
         _Proceedings of AGRIALGO 2010_, pages 123-154. Springer, 2012.
     ],
-    hebrew: [
+    hebrew: [#text(lang: "he")[
       (התייחסות לפרסומים, שמופיעה להלן, הינה הכרחית לפי תקנות ביה"ס ללימודי
       מוסמכים; כמובן שיש למחוק את ההערה הזו שבסוגריים... תוכן זה נמצא בקובץ
       `thesis.typ`. הרשומות לצורך רשימת הפרסומים יכולות להישמר במקור נפרד כגון
@@ -60,13 +63,15 @@
       ובכתבי-עת במהלך תקופת מחקרו של המחבר. הגרסאות העדכניות ביותר של פרסומים
       אלו הינן:
 
+      #text(lang: "en")[
       - Zig Zog and Mish Talem. "Leaf connectivity graph walks." Greenleaf
         algorithms, 2010.
       - Big Shot and Mish Talem. "Efficient solutions of foliage-related
         problems." Greenleaf algorithms, 2011.
       - Jane Smith and Mish Talem. "Dynamic lettuce programming." AGRIALGO
         2010, 2012.
-    ],
+      ]
+    ]],
   ),
   ethics-statement: (
     english: [
@@ -77,12 +82,12 @@
       report on research activities and findings in this work is thorough and
       honest in accordance with the aforementioned standards.
     ],
-    hebrew: [
+    hebrew: [#text(lang: "he")[
       המחקר שבבסיס חיבור זה נערך כולו ביושר, ולפי אמות המידה האתיות המקובלות
       באקדמיה. בפרט אמורים הדברים בפעילויות איסוף הנתונים, עיבודם והצגתם,
       התייחסות והשוואה למחקרים קודמים וכו', ככל שהיוו חלק מן המחקר. כמו כן,
       הדיווח על המחקר ותוצאותיו בחיבור זה הוא מלא וישר, לפי אותן אמות מידה.
-    ],
+    ]],
   ),
   acknowledgements: (
     english: [
@@ -92,16 +97,18 @@
       here. Note that this acknowledgements section only gets printed in the
       post-exam version of the thesis.
     ],
-    hebrew: [
+    hebrew: [#text(lang: "he")[
       אני רוצה להודות למנחה שלי, להוריי, לחבריי, וכו' וכו'.
 
       אפשר להוסיף עוד תודות והערות אישיות כאן. שים/י לב: קטע זה של תודות
       מודפס בפועל רק בגרסת החיבור שלאחר-הבחינה.
-    ],
+    ]],
   ),
   financial-acknowledgement: (
     english: [The generous financial help of the Technion is gratefully acknowledged.],
-    hebrew: [אני מודה לטכניון על התמיכה הכספית הנדיבה בהשתלמותי.],
+    hebrew: [#text(lang: "he")[
+    אני מודה לטכניון על התמיכה הכספית הנדיבה בהשתלמותי.
+    ]],
   ),
   dates: (
     gregorian-english: "January 2012",
@@ -133,6 +140,7 @@
   abbreviations-list: abbreviation-entries,
   bibliography-sources: ("/back/references.bib",),
   bibliography-style: "alphanumeric",
+  bibliography-entries: thesis-bibliography-entries,
   segment: sys.inputs.at("segment", default: "all"),
 )
 

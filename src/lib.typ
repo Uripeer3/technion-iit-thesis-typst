@@ -243,8 +243,50 @@
   ]
 }
 
-#let bibliography-section(sources, style) = [
+#let bibliography-entry-for(entries, key) = {
+  let matches = entries.filter(entry => entry.at("key", default: "") == key)
+  if matches.len() > 0 { matches.at(0) } else { none }
+}
+
+#let alpha-cite(entries, it) = {
+  let entry = bibliography-entry-for(entries, str(it.key))
+  if entry == none {
+    it
+  } else {
+    let label = entry.at("label", default: str(it.key))
+    [#text("[")#label#if it.supplement != none [, #it.supplement]#text("]")]
+  }
+}
+
+#let alpha-bibliography-section(sources, entries, style) = [
   #if sources.len() > 0 [
+    #let bibliography-style = if style == "alphanumeric" { "ieee" } else { style }
+    // Typst's built-in alphanumeric CSL is citation-only; IEEE supplies the bibliography body.
+    #hide[#bibliography(sources, title: [Bibliography], style: bibliography-style)]
+  ]
+  #v(2.8cm)
+  #pad(left: 1.5cm)[
+    #text(22pt, weight: "bold")[Bibliography]
+    #parbreak()
+    #v(0.5em)
+    #for entry in entries [
+      #block(above: 0.42em, below: 0.42em)[
+        #grid(
+          columns: (5.7em, 1fr),
+          column-gutter: 0.45em,
+          align: (left, left),
+          [#text("[")#entry.at("label", default: "")#text("]")],
+          entry.at("body", default: []),
+        )
+      ]
+    ]
+  ]
+]
+
+#let bibliography-section(sources, style, entries: ()) = [
+  #if style == "alphanumeric" and entries.len() > 0 [
+    #alpha-bibliography-section(sources, entries, style)
+  ] else if sources.len() > 0 [
     #let bibliography-style = if style == "alphanumeric" { "ieee" } else { style }
     // Typst's built-in alphanumeric CSL is citation-only; IEEE supplies the bibliography body.
     #bibliography(sources, title: [Bibliography], style: bibliography-style)
@@ -312,6 +354,7 @@
   abbreviations-list: (),
   bibliography-sources: (),
   bibliography-style: "alphanumeric",
+  bibliography-entries: (),
   body,
 ) = {
   let title = _field(metadata, "title", default: (:))
@@ -324,6 +367,13 @@
     #thesis-page-setup(binding: left, draft: draft, numbering: none)
     #base-text-setup(lang: "en", dir: ltr)
     #set cite(style: bibliography-style)
+    #show cite: it => {
+      if bibliography-style == "alphanumeric" and bibliography-entries.len() > 0 {
+        alpha-cite(bibliography-entries, it)
+      } else {
+        it
+      }
+    }
     #set document(title: _en(title, default: "Thesis Title"), author: _en(author, default: "Name of Author"))
     #english-cover(_en(title, default: "Thesis Title"), _en(author, default: "Name of Author"))
     #pagebreak(to: "odd", weak: true)
@@ -387,7 +437,7 @@
     #set math.equation(numbering: n => context numbering("(1.1)", counter(heading).get().at(0), n))
     #body
     #pagebreak(to: "odd", weak: true)
-    #bibliography-section(bibliography-sources, bibliography-style)
+    #bibliography-section(bibliography-sources, bibliography-style, entries: bibliography-entries)
   ]
 }
 
@@ -617,6 +667,7 @@
   abbreviations-list: (),
   bibliography-sources: (),
   bibliography-style: "alphanumeric",
+  bibliography-entries: (),
   segment: "all",
   body,
 ) = {
@@ -633,6 +684,7 @@
       abbreviations-list: abbreviations-list,
       bibliography-sources: bibliography-sources,
       bibliography-style: bibliography-style,
+      bibliography-entries: bibliography-entries,
       body,
     )
   ] else if segment == "hebrew" [
@@ -657,6 +709,7 @@
       abbreviations-list: abbreviations-list,
       bibliography-sources: bibliography-sources,
       bibliography-style: bibliography-style,
+      bibliography-entries: bibliography-entries,
       body,
     )
     #pagebreak(to: "odd", weak: true)

@@ -384,9 +384,12 @@ class ProjectContractTests(unittest.TestCase):
                 "Appendix A",
                 "Two circles and a wavy line",
                 "A Flower",
-                "Probability inequalities for sums of bounded random variables",
             ]:
                 self.assertIn(token, text)
+            self.assertRegex(
+                text,
+                r"Probability inequalities for sums of bounded random\s+variables",
+            )
             normalized_text = text.replace("\xa0", " ")
             self.assertIn("3.1 Two circles and a wavy line", normalized_text)
             self.assertIn("3.1 Two circles and a wavy line. 12", normalized_text)

@@ -108,7 +108,7 @@ write the surrounding word yourself when you need a specific capitalization.
   This is the second theorem, unnumbered.
 ]
 
-#theorem(numbered: false, title: [([@Knuth1973, Theorem 2])])[
+#theorem(numbered: false, title: [(@Knuth1973[Theorem 2])])[
   This is an unnumbered theorem cited from elsewhere. The quick brown fox jumps
   over the lazy dog... and it was Knuth's dog.
 ]

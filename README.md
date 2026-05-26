@@ -1,5 +1,8 @@
 # Technion Thesis Typst
 
+[!WARNING]
+This repo is in very early stages, i was created with help from codex and now is currently being slowly proofed, detailed and improved by human beings on their spare and limited time. use at your own risk, and PR's are always welcome ^_^.
+
 A Typst port of the Technion IIT thesis workflow modeled after
 [`eyalroz/technion-iit-thesis`](https://github.com/eyalroz/technion-iit-thesis).
 
@@ -73,4 +76,5 @@ so `scripts/build.py` performs that final PDF assembly step deterministically.
 
 The upstream repository is cloned into `.reference/technion-iit-thesis` during
 development and ignored by git. See `docs/parity-matrix.md` for the feature map,
-Technion rule check, and known limits.
+Technion rule check, and known limits. See `docs/latex-to-typst-crosswalk.md`
+for a file-by-file map from the upstream LaTeX project to this Typst port.
